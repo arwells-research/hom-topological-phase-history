@@ -1,0 +1,101 @@
+# phase1_lock.yaml
+#
+# Locked configuration for Phase-1′ empirical analysis
+# Repository: hom-topological-phase-history
+#
+# Any deviation from this file invalidates Phase-1′ results.
+
+phase: "Phase-1′"
+status: "LOCKED"
+last_updated: "2026-01-XX"
+
+project:
+  name: "hom-topological-phase-history"
+  author: "A. R. Wells"
+  affiliation: "Dual-Frame Research Group"
+  license: "MIT"
+
+dataset:
+  name: "Topological Hong–Ou–Mandel interference"
+  citation: "Ehrhardt et al., Science (2024)"
+  source: "RosDok (Rostock University)"
+  raw_data_path: "data/raw/ehrhardt2024/"
+  modification_policy: "read-only"
+  preprocessing_allowed: false
+
+anchor:
+  curve_id: "FIG_3B"
+  selection_criterion: "deepest HOM dip (minimum coincidence rate)"
+  refit_allowed: false
+
+experimental_knob:
+  description: "Propagation distance and coupling geometry in integrated photonic waveguide"
+  physical: true
+  post_selective: false
+  virtual_filtering: false
+
+models:
+  standard_overlap:
+    description: "Wavepacket/mode overlap with conventional convolution and detector effects"
+    role: "baseline"
+    free_parameters: 1
+    parameter_names:
+      - "overlap_scale_or_equivalent"
+    refit_allowed: false
+
+  phase_history_sector_survival:
+    description: "Admissible phase-history ensemble with sector-survival criterion"
+    role: "test_model"
+    free_parameters: 1
+    parameter_names:
+      - "D"
+    interpretation: "effective phase-diffusion / sector-escape rate"
+    refit_allowed: false
+
+fitting:
+  fit_once_on_anchor: true
+  optimizer:
+    allowed: true
+    method: "least_squares_or_equivalent"
+  parameter_bounds:
+    enforced: true
+    bounds_policy: "physically reasonable, fixed before fitting"
+
+prediction:
+  refit_on_non_anchor: false
+  extrapolation_only: true
+
+evaluation_metrics:
+  required:
+    - "chi_squared"
+    - "residual_structure"
+  optional:
+    - "AIC"
+    - "BIC"
+  symmetric_across_models: true
+
+forbidden_actions:
+  - "parameter_refitting_per_configuration"
+  - "dataset_specific_thresholds"
+  - "post_hoc_definition_changes"
+  - "manual_data_point_exclusion"
+  - "selective_reporting"
+
+reporting:
+  required_outputs:
+    - "overlay_plots_all_configs"
+    - "residual_plots_all_configs"
+    - "fitted_parameter_values_with_uncertainty"
+    - "evaluation_metric_table"
+  transparency: "full"
+
+amendment_policy:
+  protocol_frozen: true
+  amendment_requires:
+    - "new_protocol_document"
+    - "explicit_versioning"
+    - "written_justification"
+
+notes:
+  intent: "Empirical falsification or validation of phase-history models under locked constraints"
+  outcome_neutral: true
